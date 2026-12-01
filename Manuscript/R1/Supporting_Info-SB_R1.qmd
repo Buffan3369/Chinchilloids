@@ -494,7 +494,7 @@ cv_tbl_ex <- cv_tbl_ex %>%
   mutate(cv_empirical = sapply(X = cv_empirical, FUN = round, digits = 2)) %>% 
   mutate(cv_expected = sapply(X = cv_expected, FUN = round, digits = 2))
 cv_tbl_ex[nrow(cv_tbl_ex), ] <- sapply(X = cv_tbl_ex[nrow(cv_tbl_ex), ],
-                                       FUN = convert_bold)
+                                       FUN =  <- )
 # Display
 kable(cv_tbl_ex, align = "c")
 
@@ -592,6 +592,7 @@ tbl <- readRDS("../../Data/supp_tbl/MBD_recap_tbl/MBD_speciation_recap_tbl.RDS")
 kable(tbl, align = "c")
 ```
 
+::: {.content-visible unless-format="pdf"}
 ```{r, echo=FALSE}
 #| label: tbl-ADEcoeff
 #| tbl-cap: Median estimate and associated 95% HPD bounds of the shape parameter of the Weibull shape parameter ($\Phi$) of the Age-Dependent Extinction analysis of our species-level chinchilloid temporal occurrence dataset. Since the ADE model should be run on periods of constant extinction rate through time, `Species_Early` and `Species_After` respectively designate the species before and after the  shift in extinction rate occurring *ca*. 6 Ma.
@@ -600,6 +601,7 @@ tbl_weibull <- read.table("../../Figures/ADE/recap_tbl_w_shape_species.txt", sep
 tbl_weibull <- tbl_weibull[, -c(4)]
 kable(tbl_weibull, align = "c")
 ```
+:::
 
 {{< pagebreak >}}
 

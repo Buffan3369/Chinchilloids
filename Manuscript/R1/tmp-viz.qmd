@@ -1,0 +1,176 @@
+---
+title: "tmp-viz"
+format: pdf
+editor: visual
+---
+
+```{r, echo=FALSE}
+library(knitr)
+library(dplyr, warn.conflicts = FALSE)
+
+convert_bold <- function(el){
+  return(paste0("**", el, "**"))
+}
+```
+
+Visualisation des magnitudes et effets comparés des différents facteurs testés dans les analyses BDNN avec ('new combination') et sans ('fossil only') les taxons actuels incorporés avec notre nouvelle approche.
+
+{{< pagebreak >}}
+
+# Coefficients of rate Variation
+
+## Speciation
+
+```{r, echo=F}
+#| label: tbl-cvsp_nc
+#| tbl-cap: Coefficient of speciation rate variation (new combination)
+
+tbl <- readRDS("../../Data/supp_tbl/BDNN_imputation_NoCar-NewComb/coeff_speciation_rate_variation_across_replicates_NoCar-NewComb.RDS")
+tbl <- tbl %>% 
+  mutate(cv_empirical = as.numeric(cv_empirical), cv_expected = as.numeric(cv_expected)) %>% 
+  mutate(cv_empirical = sapply(X = cv_empirical, FUN = round, digits = 2)) %>% 
+  mutate(cv_expected = sapply(X = cv_expected, FUN = round, digits = 2))
+tbl[nrow(tbl), ] <- sapply(X = tbl[nrow(tbl), ],
+                                       FUN = convert_bold)
+kable(tbl)
+```
+
+```{r, echo=F}
+#| label: tbl-cvsp_fos
+#| tbl-cap: Coefficient of speciation rate variation (fossil only)
+
+tbl <- readRDS("../../Data/supp_tbl/BDNN_imputation_NoCar_FossilOnly/coeff_speciation_rate_variation_across_replicates_NoCar_FossilOnly.RDS")
+tbl <- tbl %>% 
+  mutate(cv_empirical = as.numeric(cv_empirical), cv_expected = as.numeric(cv_expected)) %>% 
+  mutate(cv_empirical = sapply(X = cv_empirical, FUN = round, digits = 2)) %>% 
+  mutate(cv_expected = sapply(X = cv_expected, FUN = round, digits = 2))
+tbl[nrow(tbl), ] <- sapply(X = tbl[nrow(tbl), ],
+                                       FUN = convert_bold)
+kable(tbl)
+```
+
+{{< pagebreak >}}
+
+## Extinction
+
+```{r, echo=F}
+#| label: tbl-cvex_nc
+#| tbl-cap: Coefficient of extinction rate variation (new combination)
+
+tbl <- readRDS("../../Data/supp_tbl/BDNN_imputation_NoCar-NewComb/coeff_extinction_rate_variation_across_replicates_NoCar-NewComb.RDS")
+tbl <- tbl %>% 
+  mutate(cv_empirical = as.numeric(cv_empirical), cv_expected = as.numeric(cv_expected)) %>% 
+  mutate(cv_empirical = sapply(X = cv_empirical, FUN = round, digits = 2)) %>% 
+  mutate(cv_expected = sapply(X = cv_expected, FUN = round, digits = 2))
+tbl[nrow(tbl), ] <- sapply(X = tbl[nrow(tbl), ],
+                                       FUN = convert_bold)
+kable(tbl)
+```
+
+```{r, echo=F}
+#| label: tbl-cvex_fos
+#| tbl-cap: Coefficient of extinction rate variation (fossil only).
+
+tbl <- readRDS("../../Data/supp_tbl/BDNN_imputation_NoCar_FossilOnly/coeff_extinction_rate_variation_across_replicates_NoCar_FossilOnly.RDS")
+tbl <- tbl %>% 
+  mutate(cv_empirical = as.numeric(cv_empirical), cv_expected = as.numeric(cv_expected)) %>% 
+  mutate(cv_empirical = sapply(X = cv_empirical, FUN = round, digits = 2)) %>% 
+  mutate(cv_expected = sapply(X = cv_expected, FUN = round, digits = 2))
+tbl[nrow(tbl), ] <- sapply(X = tbl[nrow(tbl), ],
+                                       FUN = convert_bold)
+kable(tbl)
+```
+
+{{< pagebreak >}}
+
+# Predictor importance
+
+## Speciation
+
+```{r, echo=F}
+#| label: tbl-PIsp_nc
+#| tbl-cap: Predictor importance on speciation rate (new combination).
+
+# Load
+tbl <- readRDS("../../Data/supp_tbl/BDNN_imputation_NoCar-NewComb/BDNN_predictor_importance_sp_rate_NoCar-NewComb.RDS")
+tbl$Predictor[which(tbl$Predictor == "Hypsodonty")] <- "Crown_Height"
+tbl <- tbl[order(tbl$OverallRank), ]
+tbl <- tbl[, which(colnames(tbl) != "SumRank")]
+rownames(tbl) <- 1:nrow(tbl)
+# Make it clearer
+colnames(tbl) <- gsub("^Replicate_", "R. ", colnames(tbl))
+tbl <- tbl %>% rename(Rank = "OverallRank")
+# Highlight the podium
+tbl[1:3, c("Predictor", "Rank")] <- apply(X = tbl[1:3, c("Predictor", "Rank")],
+                                                      FUN = convert_bold,
+                                                      MARGIN = c(1,2))
+# Display
+kable(tbl, align = "c")
+```
+
+```{r, echo=F}
+#| label: tbl-PIsp_fos
+#| tbl-cap: Predictor importance on speciation rate (fossil only).
+
+# Load
+tbl <- readRDS("../../Data/supp_tbl/BDNN_imputation_NoCar_FossilOnly/BDNN_predictor_importance_sp_rate_NoCar_FossilOnly.RDS")
+tbl$Predictor[which(tbl$Predictor == "Hypsodonty")] <- "Crown_Height"
+tbl <- tbl[order(tbl$OverallRank), ]
+tbl <- tbl[, which(colnames(tbl) != "SumRank")]
+rownames(tbl) <- 1:nrow(tbl)
+# Make it clearer
+colnames(tbl) <- gsub("^Replicate_", "R. ", colnames(tbl))
+tbl <- tbl %>% rename(Rank = "OverallRank")
+# Highlight the podium
+tbl[1:3, c("Predictor", "Rank")] <- apply(X = tbl[1:3, c("Predictor", "Rank")],
+                                                      FUN = convert_bold,
+                                                      MARGIN = c(1,2))
+# Display
+kable(tbl, align = "c")
+```
+
+{{< pagebreak >}}
+
+## Extinction
+
+```{r, echo=F}
+#| label: tbl-PIex_nc
+#| tbl-cap: Predictor importance on extinction rate (new combination).
+
+# Load
+tbl <- readRDS("../../Data/supp_tbl/BDNN_imputation_NoCar-NewComb/BDNN_predictor_importance_ex_rate_NoCar-NewComb.RDS")
+tbl$Predictor[which(tbl$Predictor == "Hypsodonty")] <- "Crown_Height"
+tbl <- tbl[order(tbl$OverallRank), ]
+tbl <- tbl[, which(colnames(tbl) != "SumRank")]
+rownames(tbl) <- 1:nrow(tbl)
+# Make it clearer
+colnames(tbl) <- gsub("^Replicate_", "R. ", colnames(tbl))
+tbl <- tbl %>% rename(Rank = "OverallRank")
+# Highlight the podium
+tbl[1:3, c("Predictor", "Rank")] <- apply(X = tbl[1:3, c("Predictor", "Rank")],
+                                                      FUN = convert_bold,
+                                                      MARGIN = c(1,2))
+# Display
+kable(tbl, align = "c")
+```
+
+```{r, echo=F}
+#| label: tbl-PIex_fos
+#| tbl-cap: Predictor importance on extinction rate (fossil only).
+
+# Load
+tbl <- readRDS("../../Data/supp_tbl/BDNN_imputation_NoCar_FossilOnly/BDNN_predictor_importance_ex_rate_NoCar_FossilOnly.RDS")
+tbl$Predictor[which(tbl$Predictor == "Hypsodonty")] <- "Crown_Height"
+tbl <- tbl[order(tbl$OverallRank), ]
+tbl <- tbl[, which(colnames(tbl) != "SumRank")]
+rownames(tbl) <- 1:nrow(tbl)
+# Make it clearer
+colnames(tbl) <- gsub("^Replicate_", "R. ", colnames(tbl))
+tbl <- tbl %>% rename(Rank = "OverallRank")
+# Highlight the podium
+tbl[1:3, c("Predictor", "Rank")] <- apply(X = tbl[1:3, c("Predictor", "Rank")],
+                                                      FUN = convert_bold,
+                                                      MARGIN = c(1,2))
+# Display
+kable(tbl, align = "c")
+```

@@ -41,5 +41,8 @@
 # Species extant extended hsp0 no Diversity-dependence
 #python ~/Documents/GitHub/CorsaiR/Python/assess_run_convergence.py -dir ../../Results/MBD/species_rmDD -ana "MBD"
 
-# Species-level new dataset
-python ~/Documents/GitHub/CorsaiR/Python/assess_run_convergence.py -dir ../../Results/MBD/species_hsp0/ -ana "MBD"
+# Species-level dataset
+#python ~/Documents/GitHub/CorsaiR/Python/assess_run_convergence.py -dir ../../Results/MBD/species_hsp0/ -ana "MBD"
+
+# Species-level dataset (new combination)
+python ~/Documents/GitHub/CorsaiR/Python/assess_run_convergence.py -dir ../../Results/MBD/MBD_scaled_hsp0-NewComb/ -ana "MBD"
