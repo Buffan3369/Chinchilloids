@@ -4,7 +4,7 @@
 ## ------------------ Species-level ------------------ ##
 #########################################################
 
-for pth in 1-Full 2-Singleton 3-NoCaribbea 7-FossilOnly 8-Biased_extant
+for pth in 0-NewComb_CARRILLO2026 0-NewComb_UPHAM2019 1-Full 2-Singleton 3-NoCaribbea 7-FossilOnly 8-Biased_extant
 do
 	# For each individual retained run
 	for file in ../../Results/RJMCMC/species/$pth/pyrate_mcmc_logs/*_KEEP_mcmc.log
