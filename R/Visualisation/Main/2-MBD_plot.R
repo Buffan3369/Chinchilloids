@@ -12,7 +12,8 @@ source("./R/useful/MBD_accessory.R")
 rate.labs <- c("Extinction rate", "Speciation rate")
 names(rate.labs) <- c("Extinction", "Speciation")
 
-dir <- "./Results/MBD/species_hsp0/"
+# dir <- "./Results/MBD/species_hsp0/"
+dir <- "./Results/MBD/MBD_scaled_hsp0-NewComb/"
 int <- NA
 tmp <- out_table_MBD(dir, interval = int, consider_w = F)
 plot_df <- tmp[[1]]
@@ -24,7 +25,14 @@ MBD_viol <- MBD.plot(PLOT_DF = plot_df,
                      x_labels = c(values(covar_idx)),
                      rate.labs = rate.labs,
                      time_facetting = FALSE)
-ggsave(paste0("./Figures/Main/Drivers/MBD_species_complete_scaled_hsp0.pdf"),
+
+# ggsave(paste0("./Figures/Main/Drivers/MBD_species_complete_scaled_hsp0.pdf"),
+#        plot = MBD_viol,
+#        height = 150,
+#        width = 350,
+#        units = "mm")
+
+ggsave(paste0("./Figures/Main/Drivers/MBD_species_complete_scaled_hsp0-NewComb.pdf"),
        plot = MBD_viol,
        height = 150,
        width = 350,

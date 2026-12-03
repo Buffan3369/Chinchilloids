@@ -30,4 +30,4 @@
 
 # New combination pipeline
 python ~/PyRate/PyRateMBD.py -d ../../Results/MBD/MBD_scaled_hsp0-NewComb/Chinchilloidea_sp_lvl_COMBINED_CARRILLO2026_occ_10_Grj_KEEP_se_est.txt \
--var ../../Data/MBD_predictors_Scaled_for_plot -plot ../../Results/MBD/MBD_scaled_hsp0-NewComb/combined_20_KEEP.log
+-var ../../Data/MBD_predictors_Scaled_for_plot -plot ../../Results/MBD/MBD_scaled_hsp0-NewComb/combined*.log
