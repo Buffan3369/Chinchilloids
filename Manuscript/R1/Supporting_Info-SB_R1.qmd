@@ -294,7 +294,7 @@ include_graphics("../../Figures/Supp/RTT_imputation/RTT_imput_full_NoCar15.pdf")
 
 ```{r, echo=FALSE}
 #| label: fig-RTT_BDNN_NoCar610
-#| fig-cap: Marginal chinchilloid speciation (blue) and extinction (red) rates through time as estimated by our BDNN analyses of the datasets with random trait (*i*.*e*., body mass and/or hypsodonty index) imputation for taxa with missing trait reconstruction ($n=11$). Caribbean taxa were excluded. Full lines show median rate estimates and ribbons their associated 95% Highest Posterior Density (HPD) interval, assessed acrossed the 10 independent BDNN runs randomising fossil ages under a uniform law made for each trait imputation. This panel only depicts the rates through time from replicate 1 to 5.
+#| fig-cap: Marginal chinchilloid speciation (blue) and extinction (red) rates through time as estimated by our BDNN analyses of the datasets with random trait (*i*.*e*., body mass and/or hypsodonty index) imputation for taxa with missing trait reconstruction ($n=11$). Caribbean taxa were excluded. Full lines show median rate estimates and ribbons their associated 95% Highest Posterior Density (HPD) interval, assessed acrossed the 10 independent BDNN runs randomising fossil ages under a uniform law made for each trait imputation. This panel only depicts the rates through time from replicate 6 to 10.
 
 include_graphics("../../Figures/Supp/RTT_imputation/RTT_imput_full_NoCar610.pdf")
 ```
@@ -494,7 +494,7 @@ cv_tbl_ex <- cv_tbl_ex %>%
   mutate(cv_empirical = sapply(X = cv_empirical, FUN = round, digits = 2)) %>% 
   mutate(cv_expected = sapply(X = cv_expected, FUN = round, digits = 2))
 cv_tbl_ex[nrow(cv_tbl_ex), ] <- sapply(X = cv_tbl_ex[nrow(cv_tbl_ex), ],
-                                       FUN =  <- )
+                                       FUN =  convert_bold)
 # Display
 kable(cv_tbl_ex, align = "c")
 
@@ -524,7 +524,7 @@ kable(pred_imp_tbl_ex, align = "c")
 
 ```{r, echo=FALSE}
 #| label: tbl-FC_BM
-#| tbl-cap: Magnitude of the change in extinction rate (*i*.*e*., `Fold Change`) between the two extreme body size classes showing the most pronounced extinction rate variation (S and XL; Figure 6A) across the 10 trait-imputed replicates without Caribbean taxa. `Upper CI` and `Lower CI` respectively show the uppper and lower boundaries of the associated 95% HPD interval. The 'Total' row shows the averaged values across the 10 replicates.
+#| tbl-cap: Magnitude of the change in extinction rate (*i*.*e*., `Fold Change`) between the two extreme body size classes showing the most pronounced extinction rate variation (S and XL; Figure 6A) across the 10 trait-imputed replicates without Caribbean taxa. `Upper CI` and `Lower CI` respectively show the uppper and lower boundaries of the associated 95% HPD interval. The 'Mean' row shows the averaged values across the 10 replicates.
 
 tbl <- readRDS("../../Data/supp_tbl/BDNN_imputation_NoCar/Fold_change_S_XL_across_replicates.RDS")
 # Change column names
@@ -541,7 +541,7 @@ kable(tbl, align = "c")
 
 ```{r, echo=FALSE}
 #| label: tbl-FC_ET
-#| tbl-cap: Magnitude of the change in extinction rate (*i*.*e*., fold change) between tropical and extratropical taxa across the 10 trait-imputated replicates without Caribbean taxa. `Upper CI` and `Lower CI` respectively show the uppper and lower boundaries of the associated 95% HPD interval. The 'Total' row shows the averaged values across the 10 replicates.
+#| tbl-cap: Magnitude of the change in extinction rate (*i*.*e*., fold change) between tropical and extratropical taxa across the 10 trait-imputated replicates without Caribbean taxa. `Upper CI` and `Lower CI` respectively show the uppper and lower boundaries of the associated 95% HPD interval. The 'Mean' row shows the averaged values across the 10 replicates.
 
 tbl <- readRDS("../../Data/supp_tbl/BDNN_imputation_NoCar/Fold_change_Trop_Etrop_across_replicates.RDS")
 # Change column names

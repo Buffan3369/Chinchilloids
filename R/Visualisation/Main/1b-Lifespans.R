@@ -12,7 +12,7 @@ source("./R/useful/helper_functions.R")
 source("./R/useful/load_GTS.R")
 
 ## Assign species names and family to TsTe estimates ---------------------------
-TaxonList <- read.table("./Data/PyRate_inputs/Species/1-Chinchilloidea_sp_lvl_occ_TaxonList.txt", header = T)
+TaxonList <- read.table("./Data/PyRate_inputs/Species/Combined/CARRILLO2026/Chinchilloidea_sp_lvl_Combined_CARRILLO2026_occ_TaxonList.txt", header = T)
 occdb <- read_xlsx("./Data/OccDB_cleaned/ChinchilloideaOccurrences_cleaned.xlsx")
 
 TaxonList <- TaxonList %>% 
@@ -33,7 +33,7 @@ TaxonList <- TaxonList %>%
 TaxonList$Family[which(is.na(TaxonList$Family))] <- "Stem Chinchilloidea"
 TaxonList$Family <- unlist(TaxonList$Family)
 
-TsTe_tbl <- read.table("./Results/RJMCMC/species/1-Full/LTT/1-Chinchilloidea_sp_lvl_occ_10_Grj_KEEP_se_est.txt",
+TsTe_tbl <- read.table("./Results/RJMCMC/species/0-NewComb_CARRILLO2026/LTT/Chinchilloidea_sp_lvl_Combined_CARRILLO2026_occ_10_Grj_KEEP_se_est.txt",
                        header = T)
 TsTe_tbl <- TsTe_tbl %>%
   mutate(Family = TaxonList$Family,
@@ -74,6 +74,7 @@ BM <- read_xlsx("./Data/Traits/Species_Lists/Chinchilloidea_BodyMass_SpeciesList
 BM$`BodyMass category` <- as.numeric(BM$`BodyMass category`)
 
 BM_palette <- c("#a6cee3", "#1f78b4", "#ff7f00", "#33a02c", "#fb9a99", "#e31a1c")
+#BM_palette <- c("#2166ac", "#67a9cf", "#d1e5f0", "#fddbc7", "#ef8a62", "#b2182b")
 
 TsTe_tbl <- TsTe_tbl %>% 
   mutate(BM_cat = sapply(X = Species_name, 
@@ -132,7 +133,8 @@ count_plt <- CountCat %>%
         panel.grid = element_blank(),
         legend.position = "none")
 
-ggsave("./Figures/Main/Lifespans/barplot_distrib_BM.pdf", plot = count_plt, height = 30, width = 60, units = "mm")
+#ggsave("./Figures/Main/Lifespans/barplot_distrib_BM.pdf", plot = count_plt, height = 30, width = 60, units = "mm")
+ggsave("./Figures/Main/Lifespans/barplot_distrib_BM_NewPal.pdf", plot = count_plt, height = 30, width = 60, units = "mm")
 
 # Add actual BM estimates for DTT plot
 BM$`BodyMass estimation (g)` <- as.numeric(BM$`BodyMass estimation (g)`)
@@ -154,7 +156,7 @@ TsTe_tbl1 <- TsTe_tbl %>%
                         }))
 
 # Save TsTe table with BM cat
-saveRDS(TsTe_tbl1, "./Data/Traits/TsTe_tbl_with_BMs.RDS")
+saveRDS(TsTe_tbl1, "./Data/Traits/TsTe_tbl_with_BMs_new.RDS")
 
 ## Plot ------------------------------------------------------------------------
 # Remove underscore from species name
@@ -224,7 +226,8 @@ lifespans_plot <- TsTe_tbl %>%
   # Species lifespans
   geom_segment(aes(x = ts, xend = te, colour = BM_cat), linewidth = 0.8) +
   scale_colour_manual(labels = c("XS (< 0.5 kg)", "S (< 1 kg)", "M (< 10 kg)", "L (< 100 kg)", "XL (< 200 kg)", "XXL (> 200 kg)", "no data"),
-                      values = c("#a6cee3", "#1f78b4", "#ff7f00", "#33a02c", "#fb9a99", "#e31a1c", "grey50")) +
+#                      values = c("#2166ac", "#67a9cf", "#d1e5f0", "#fddbc7", "#ef8a62", "#b2182b", "grey50")) +
+                     values = c("#a6cee3", "#1f78b4", "#ff7f00", "#33a02c", "#fb9a99", "#e31a1c", "grey50")) +
   scale_x_reverse(breaks = seq(from = 0, to = 35, by = 5), 
                   labels = seq(from = 0, to = 35, by = 5),
                   expand = c(0, 0.1)) +
@@ -252,6 +255,6 @@ lifespans_plot <- TsTe_tbl %>%
         panel.background = element_rect(fill = "grey97"),
         plot.margin = unit(c(0.5, 2, 0.5, 0.5), "cm"))
 
-ggsave("./Figures/Main/Lifespans/Lifespans_Chinchilloidea.pdf", plot = lifespans_plot, height = 230, width = 180, units = "mm")
+ggsave("./Figures/Main/Lifespans/Lifespans_Chinchilloidea_new.pdf", plot = lifespans_plot, height = 230, width = 180, units = "mm")
 
 
