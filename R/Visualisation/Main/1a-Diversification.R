@@ -15,7 +15,8 @@ source("./R/useful/helper_functions.R")
 source("./R/useful/load_GTS.R")
 
 ## RJMCMC RTT ------------------------------------------------------------------
-path_to_rj_RTT <- "./Results/RJMCMC/species/1-Full/combined_logs/RTT_plots.r"
+# path_to_rj_RTT <- "./Results/RJMCMC/species/1-Full/combined_logs/RTT_plots.r"
+path_to_rj_RTT <- "./Results/RJMCMC/species/0-NewComb_CARRILLO2026/combined_logs/RTT_plots.r"
 rtt_rj <- extract_rtt(path_to_rj_RTT, ana = "RJMCMC")
 
 gsc1$max_age[nrow(gsc1)] <- max(rtt_rj$time)
@@ -26,11 +27,11 @@ gsc4 <- gsc4[-nrow(gsc4), ]
 gsc4$max_age[nrow(gsc4)] <- max(rtt_rj$time)
 sp_rj <- rtt_plot(rtt_rj, type = "sp",
                   restrict_y = T,
-                  restrict_thr = 1.2,
+                  restrict_thr = 1.4,
                   display_OliNeo = T,
                   lwd = 0.3,
-                  y_limits = c(0, 1.2),
-                  y_breaks = seq(0, 1, 0.2),
+                  y_limits = c(0, 1.4),
+                  y_breaks = seq(0, 1.2, 0.2),
                   x.axis = F,
                   display_gts = F,
                   y_lab = "Speciation rate",
@@ -42,13 +43,14 @@ sp_rj <- rtt_plot(rtt_rj, type = "sp",
                   panel_border_lwd = 0.1)
 
 ex_rj <- rtt_plot(rtt_rj, type = "ex",
-                  restrict_y = F,
+                  restrict_y = T,
+                  restrict_thr = 1.4,
                   stage_x_breaks = F, 
                   manual_x_breaks = seq(0, 30, 5),
                   display_OliNeo = T,
                   lwd = 0.3,
-                  y_limits = c(0, 1.2),
-                  y_breaks = seq(0, 1, 0.2),
+                  y_limits = c(0, 1.4),
+                  y_breaks = seq(0, 1.2, 0.2),
                   several_gts = TRUE,
                   y_lab = "Extinction rate",
                   geoscale = gsc1,
@@ -88,11 +90,11 @@ for(i in rate_shift_idx){
 
 sp_bdcs <- rtt_plot(bdcs_rtt, type = "sp",
                     restrict_y = T,
-                    restrict_thr = 1.2,
+                    restrict_thr = 1.4,
                     display_OliNeo = T,
                     lwd = 0.3,
-                    y_limits = c(0, 1.2),
-                    y_breaks = seq(0, 1, 0.2),
+                    y_limits = c(0, 1.4),
+                    y_breaks = seq(0, 1.2, 0.2),
                     x.axis = F,
                     display_gts = F,
                     y_lab = "Speciation rate",
@@ -105,13 +107,13 @@ sp_bdcs <- rtt_plot(bdcs_rtt, type = "sp",
 
 ex_bdcs <- rtt_plot(bdcs_rtt, type = "ex",
                     restrict_y = T,
-                    restrict_thr = 1.2,
+                    restrict_thr = 1.4,
                     stage_x_breaks = F, 
                     manual_x_breaks = seq(0, 30, 5),
                     display_OliNeo = T,
                     lwd = 0.3,
-                    y_limits = c(0, 1.2),
-                    y_breaks = seq(0, 1, 0.2),
+                    y_limits = c(0, 1.4),
+                    y_breaks = seq(0, 1.2, 0.2),
                     several_gts = TRUE,
                     y_lab = "Extinction rate",
                     geoscale = gsc1,
@@ -128,19 +130,20 @@ ex_bdcs <- rtt_plot(bdcs_rtt, type = "ex",
   annotate(geom = "text", label = "?", x = 15.98, y = 1.15, size = 4, colour = "#e34a33")
 
 ## BDNN RTT (one replicate randomly chosen) ------------------------------------
-path_to_BDNN <- "./Results/BDNN/BDNN_imputation_NoCar/Replicate_8/combined_logs/combined_10KEEP_RTT.r"
+# path_to_BDNN <- "./Results/BDNN/BDNN_imputation_NoCar/Replicate_8/combined_logs/combined_10KEEP_RTT.r"
+path_to_BDNN <- "./Results/BDNN/BDNN_imputation_NoCar-NewComb/Input/Replicate_8/combined_logs/combined_10KEEP_RTT.r"
 rtt_bdnn <- extract_rtt(path_to_BDNN, ana = "BDNN")
 rtt_bdnn$time[which(rtt_bdnn$time == 
                       max(rtt_bdnn$time))] <- max(rtt_rj$time) # harmonise x scale
 
 sp_bd <- rtt_plot(rtt_bdnn, type = "sp",
                   restrict_y = T,
-                  restrict_thr = 1.2,
+                  restrict_thr = 1.4,
                   plot_bdnn = T,
                   display_OliNeo = T,
                   lwd = 0.3,
-                  y_limits = c(0, 1.2),
-                  y_breaks = seq(0, 1, 0.2),
+                  y_limits = c(0, 1.4),
+                  y_breaks = seq(0, 1.2, 0.2),
                   x.axis = F,
                   display_gts = F,
                   y_lab = "",
@@ -152,14 +155,15 @@ sp_bd <- rtt_plot(rtt_bdnn, type = "sp",
                   panel_border_lwd = 0.1)
 
 ex_bd <- rtt_plot(rtt_bdnn, type = "ex",
-                  restrict_y = F, 
+                  restrict_y = T,
+                  restrict_thr = 1.4,
                   plot_bdnn = T, 
                   stage_x_breaks = F, 
                   lwd = 0.3,
                   manual_x_breaks = seq(0, 30, 5),
                   display_OliNeo = T,
-                  y_limits = c(0, 1.2),
-                  y_breaks = seq(0, 1, 0.2),
+                  y_limits = c(0, 1.4),
+                  y_breaks = seq(0, 1.2, 0.2),
                   several_gts = TRUE,
                   geoscale = gsc1,
                   geoscale2 = gsc4,
@@ -176,18 +180,20 @@ ex_bd <- rtt_plot(rtt_bdnn, type = "ex",
   annotate(geom = "text", label = "?", x = 15.98, y = 1.15, size = 4, colour = "#e34a33")
 
 ## MBD RTT ---------------------------------------------------------------------
-path_to_mbd_RTT <- "./Results/MBD/species_hsp0/combined_18_KEEP_RTT.r"
+# path_to_mbd_RTT <- "./Results/MBD/species_hsp0/combined_18_KEEP_RTT.r"
+path_to_mbd_RTT <- "./Results/MBD/MBD_scaled_hsp0-NewComb/combined_20_KEEP_RTT.r"
 rtt_mbd <- extract_rtt(path_to_mbd_RTT, ana = "MBD")
 # harmonise timescale with the two others
 rtt_mbd <- rtt_mbd %>% filter(time <= max(rtt_rj$time))
 
 sp_mbd <- rtt_plot(rtt_mbd, type = "sp",
-                   restrict_y = F,
+                   restrict_y = T,
+                   restrict_thr = 1.4,
                    display_OliNeo = T,
                    lwd = 0.3,
-                   y_limits = c(0, 1.2),
+                   y_limits = c(0, 1.4),
                    y_lab = "",
-                   y_breaks = seq(0, 1, 0.2),
+                   y_breaks = seq(0, 1.2, 0.2),
                    x.axis = F,
                    display_gts = F,
                    main = "MBD",
@@ -199,13 +205,13 @@ sp_mbd <- rtt_plot(rtt_mbd, type = "sp",
 
 ex_mbd <- rtt_plot(rtt_mbd, type = "ex",
                    restrict_y = T,
-                   restrict_thr = 1.2,
+                   restrict_thr = 1.4,
                    stage_x_breaks = F,
                    manual_x_breaks = seq(0, 30, 5),
                    display_OliNeo = T,
                    lwd = 0.3,
-                   y_limits = c(0, 1.2),
-                   y_breaks = seq(0, 1, 0.2),
+                   y_limits = c(0, 1.4),
+                   y_breaks = seq(0, 1.2, 0.2),
                    several_gts = TRUE,
                    y_lab = "",
                    geoscale = gsc1,
@@ -227,16 +233,14 @@ full_plot <- ggarrange(plotlist = list(sp_rj, sp_bdcs, sp_bd, sp_mbd,
                        ncol = 4, nrow = 2, 
                        labels = c("a)", "c)", "e)", "g)",
                                   "b)", "d)", "f)", "h)"),
-                       # labels = c("(A)", "(C)", "(E)", "(G)",
-                       #            "(B)", "(D)", "(F)", "(H)"),
                        font.label = list(size = 10),
                        vjust = c(rep(2, 4), rep(1.5, 4)))
 
-# ggsave("./Figures/Main/Diversification_rates.pdf", full_plot,
+# ggsave("./Figures/Main-SB/Diversification_rates.pdf", full_plot,
 #        height = 120, width = 250, units = "mm")
-# ggsave("./Figures/Main/Diversification_rates.png", full_plot,
+# ggsave("./Figures/Main-SB/Diversification_rates.png", full_plot,
 #        height = 120, width = 250, units = "mm", dpi = 600)
-ggsave("./Figures/Main-SB/Diversification_rates.pdf", full_plot,
+ggsave("./Figures/Main-SB/Diversification_rates-new.pdf", full_plot,
        height = 120, width = 250, units = "mm")
-ggsave("./Figures/Main-SB/Diversification_rates.png", full_plot,
+ggsave("./Figures/Main-SB/Diversification_rates-new.png", full_plot,
        height = 120, width = 250, units = "mm", dpi = 600)
