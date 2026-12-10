@@ -12,7 +12,7 @@ gsc4 <- gsc4[-nrow(gsc4), ]
 gsc4$max_age[nrow(gsc4)] <- 35
 
 ## Data preprocessing ----------------------------------------------------------
-chinchi_sp <- read.table("./Data/PyRate_inputs/Species/1-Chinchilloidea_sp_lvl_occ.txt", header = T)
+chinchi_sp <- read.table("./Data/PyRate_inputs/Species/Combined/CARRILLO2026/Chinchilloidea_sp_lvl_Combined_CARRILLO2026_occ.txt", header = T)
 chinchi_sp$Study <- "This study"
 chinchi_sp <- chinchi_sp %>% 
   mutate(FAD = sapply(X = chinchi_sp$Species,
