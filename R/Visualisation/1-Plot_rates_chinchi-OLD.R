@@ -2,7 +2,7 @@
 # Name: 1-Plot_rates_chinchi.R
 # Author: Lucas Buffan (Lucas.L.Buffan@gmail.com)
 # Aim: Plot diversification & preservation rates through time as estimated with
-#      RJMCMC
+#      RJMCMC (Initial version of the manuscript)
 ################################################################################
 
 library("hash")
@@ -31,7 +31,7 @@ for(lvl in c("species", "genus")){
     }
     ## Diversification rates -----------------------------------------------------
     # Get diversification rates table
-    path_to_rtt <- paste0("./Results/RJMCMC/", lvl, "/", ana, "/combined_logs/RTT_plots.r")
+    path_to_rtt <- paste0("./Results/RJMCMC/", lvl, "/R0/", ana, "/combined_logs/RTT_plots.r")
     rtt_all_in_one <- extract_rtt(path_to_rtt, ana = "RJMCMC")
     # Extend for plotting issue
     rtt_all_in_one[nrow(rtt_all_in_one)+1, ] <- c(36.2, rtt_all_in_one[nrow(rtt_all_in_one), c(2:ncol(rtt_all_in_one))])
@@ -77,7 +77,7 @@ for(lvl in c("species", "genus")){
     
     ## Lineages-through-time (LTT)------------------------------------------------
     # LTT table
-    path_to_ltt <- list.files(paste0("./Results/RJMCMC/", lvl, "/", ana, "/LTT/"), pattern = "se_est_ltt.txt", full.names = TRUE)[1]
+    path_to_ltt <- list.files(paste0("./Results/RJMCMC/", lvl, "/R0/", ana, "/LTT/"), pattern = "se_est_ltt.txt", full.names = TRUE)[1]
     ltt_df <- read.table(path_to_ltt, header = TRUE)
     ltt_df <- ltt_df %>%
       rename("Age" = time, "Diversity" = diversity, "min_Diversity" = m_div, "max_Diversity" = M_div)
@@ -101,7 +101,7 @@ for(lvl in c("species", "genus")){
     
     ## Preservation (q) rates ----------------------------------------------------
     # q-rates table
-    path_to_q <- paste0("./Results/RJMCMC/", lvl, "/", ana, "/Q_SHIFTS/Parsed_Q_rates.txt")
+    path_to_q <- paste0("./Results/RJMCMC/", lvl, "/R0/", ana, "/Q_SHIFTS/Parsed_Q_rates.txt")
     q.table <- read.table(path_to_q, header = TRUE)
     # q-rates plot
     Q_plot <- q_plot(q.table,
@@ -127,7 +127,7 @@ for(lvl in c("species", "genus")){
     #p <- comb_ltt_rtt(sp_ex_all_in_one, net_div_all_in_one, ltt.plot, Q_plot, n_plots = 4)
     
     ana_out <- strsplit(ana, split = "-")[[1]][2]
-    out_path <- paste0("./Figures/recap_figures_RJMCMC/New/Chinchilloidea_", lvl, "_", ana_out, "_Recap_figure.pdf")
+    out_path <- paste0("./Figures/recap_figures_RJMCMC/R0/Chinchilloidea_", lvl, "_", ana_out, "_Recap_figure.pdf")
     
     ggsave(out_path,
            plot = p,
@@ -157,7 +157,7 @@ for(lvl in c("species", "genus")){
                                      geoscale_height = unit(.75, "line"))
     frs_panel <- ggarrange(plotlist = plot_list_frs, ncol = 2, labels = c("(A)", "(B)"), 
                            widths = c(20.25/40, 19.75/40), hjust = c(-1, -0.2))
-    out_pah_frs <- ggsave(paste0("./Figures/recap_figures_RJMCMC/New/Chinchilloidea_", lvl, "_", ana_out, "_frequency_of_rate_shift.pdf"),
+    out_pah_frs <- ggsave(paste0("./Figures/recap_figures_RJMCMC/R0/Chinchilloidea_", lvl, "_", ana_out, "_frequency_of_rate_shift.pdf"),
                           plot = frs_panel,
                           height = 140,
                           width = 250,

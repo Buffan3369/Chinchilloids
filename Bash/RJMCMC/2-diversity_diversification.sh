@@ -5,7 +5,7 @@
 #########################################################
 
 ## Diversity & Diversification ------------------------------------------------------------------------------------------------------
-# for pth in 0-NewComb_CARRILLO2026 0-NewComb_UPHAM2019 1-Full 2-Singleton 3-NoCaribbea 7-FossilOnly 8-Biased_extant
+# for pth in 0-NewComb_CARRILLO2026 0-NewComb_UPHAM2019 1-Full 2-Singleton 2-Singleton-NewComb 3-NoCaribbea 7-FossilOnly 8-Biased_extant
 # do
 # 	#Combine log files for runs that converged
 # 	python ~/PyRate/PyRate.py -combLogRJ ../../Results/RJMCMC/species/$pth/pyrate_mcmc_logs -tag KEEP -b 10 -resample 100
@@ -24,6 +24,7 @@
 # done
 
 ## Diversification only (sup ana) -----------------------------------------------------------------------------------------------------
+
 # for pth in 4-Tropical 5-Extratropical
 # do
 # 	#Combine log files for runs that converged
@@ -37,19 +38,19 @@
 # 	Rscript ../../Results/RJMCMC/species/$pth/combined_logs/RTT_plots.r
 # done
 
-# for pth in 4-Tropical-NewComb 5-Extratropical-NewComb
-# do
-# 	#Combine log files (they all converged, cf. tracer)
-# 	python ~/PyRate/PyRate.py -combLog ../../Results/RJMCMC/species/$pth/pyrate_mcmc_logs -tag _rj_mcmc -b 10 -resample 100
-# 	python ~/PyRate/PyRate.py -combLog ../../Results/RJMCMC/species/$pth/pyrate_mcmc_logs -tag _rj_sp_rates -b 10 -resample 100
-# 	python ~/PyRate/PyRate.py -combLog ../../Results/RJMCMC/species/$pth/pyrate_mcmc_logs -tag _rj_ex_rates -b 10 -resample 100
-# 	# Move combined log
-# 	mkdir -p ../../Results/RJMCMC/species/$pth/combined_logs
-# 	mv ../../Results/RJMCMC/species/$pth/pyrate_mcmc_logs/combined_* ../../Results/RJMCMC/species/$pth/combined_logs
-# 	#Plot RTT
-# 	python ~/PyRate/PyRate.py -plotRJ ../../Results/RJMCMC/species/$pth/combined_logs -b 10
-# 	Rscript ../../Results/RJMCMC/species/$pth/combined_logs/RTT_plots.r
-# done
+for pth in 3b-NoCar-Noextant 4-Tropical-NewComb 5-Extratropical-NewComb
+do
+	#Combine log files (they all converged, cf. tracer)
+	python ~/PyRate/PyRate.py -combLog ../../Results/RJMCMC/species/$pth/pyrate_mcmc_logs -tag _rj_mcmc -b 10 -resample 100
+	python ~/PyRate/PyRate.py -combLog ../../Results/RJMCMC/species/$pth/pyrate_mcmc_logs -tag _rj_sp_rates -b 10 -resample 100
+	python ~/PyRate/PyRate.py -combLog ../../Results/RJMCMC/species/$pth/pyrate_mcmc_logs -tag _rj_ex_rates -b 10 -resample 100
+	# Move combined log
+	mkdir -p ../../Results/RJMCMC/species/$pth/combined_logs
+	mv ../../Results/RJMCMC/species/$pth/pyrate_mcmc_logs/combined_* ../../Results/RJMCMC/species/$pth/combined_logs
+	#Plot RTT
+	python ~/PyRate/PyRate.py -plotRJ ../../Results/RJMCMC/species/$pth/combined_logs -b 10
+	Rscript ../../Results/RJMCMC/species/$pth/combined_logs/RTT_plots.r
+done
 
 
 # for cat in XS S M L XL XXL
@@ -65,19 +66,19 @@
 # 	Rscript ../../Results/RJMCMC/species/6-BM_categories/$cat/combined_logs/RTT_plots.r
 # done
 
-for pth in XS S M L XL XXL
-do
-	#Combine log files (they all converged, cf. tracer)
-	python ~/PyRate/PyRate.py -combLog ../../Results/RJMCMC/species/6-BM_Categories-NewComb/$pth/pyrate_mcmc_logs -tag _rj_mcmc -b 10 -resample 100
-	python ~/PyRate/PyRate.py -combLog ../../Results/RJMCMC/species/6-BM_Categories-NewComb/$pth/pyrate_mcmc_logs -tag _rj_sp_rates -b 10 -resample 100
-	python ~/PyRate/PyRate.py -combLog ../../Results/RJMCMC/species/6-BM_Categories-NewComb/$pth/pyrate_mcmc_logs -tag _rj_ex_rates -b 10 -resample 100
-	# Move combined log
-	mkdir -p ../../Results/RJMCMC/species/6-BM_Categories-NewComb/$pth/combined_logs
-	mv ../../Results/RJMCMC/species/6-BM_Categories-NewComb/$pth/pyrate_mcmc_logs/combined_* ../../Results/RJMCMC/species/6-BM_Categories-NewComb/$pth/combined_logs
-	#Plot RTT
-	python ~/PyRate/PyRate.py -plotRJ ../../Results/RJMCMC/species/6-BM_Categories-NewComb/$pth/combined_logs -b 10
-	Rscript ../../Results/RJMCMC/species/6-BM_Categories-NewComb/$pth/combined_logs/RTT_plots.r
-done
+# for pth in XS S M L XL XXL
+# do
+# 	#Combine log files (they all converged, cf. tracer)
+# 	python ~/PyRate/PyRate.py -combLog ../../Results/RJMCMC/species/6-BM_Categories-NewComb/$pth/pyrate_mcmc_logs -tag _rj_mcmc -b 10 -resample 100
+# 	python ~/PyRate/PyRate.py -combLog ../../Results/RJMCMC/species/6-BM_Categories-NewComb/$pth/pyrate_mcmc_logs -tag _rj_sp_rates -b 10 -resample 100
+# 	python ~/PyRate/PyRate.py -combLog ../../Results/RJMCMC/species/6-BM_Categories-NewComb/$pth/pyrate_mcmc_logs -tag _rj_ex_rates -b 10 -resample 100
+# 	# Move combined log
+# 	mkdir -p ../../Results/RJMCMC/species/6-BM_Categories-NewComb/$pth/combined_logs
+# 	mv ../../Results/RJMCMC/species/6-BM_Categories-NewComb/$pth/pyrate_mcmc_logs/combined_* ../../Results/RJMCMC/species/6-BM_Categories-NewComb/$pth/combined_logs
+# 	#Plot RTT
+# 	python ~/PyRate/PyRate.py -plotRJ ../../Results/RJMCMC/species/6-BM_Categories-NewComb/$pth/combined_logs -b 10
+# 	Rscript ../../Results/RJMCMC/species/6-BM_Categories-NewComb/$pth/combined_logs/RTT_plots.r
+# done
 
 #######################################################
 ## ------------------ Genus-level ------------------ ##

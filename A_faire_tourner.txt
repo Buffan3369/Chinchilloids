@@ -1,0 +1,10 @@
+# Analyses à refaire tourner:
+
+## rjMCMC
+
+- singleton
+- sans les actuels et les caribéens => tester persistence du shift de lambda
+
+## BDCS
+
+

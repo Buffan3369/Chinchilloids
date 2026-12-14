@@ -1,8 +1,9 @@
 ################################################################################
-# Name: 1-Prepare_PyRate_inputs.R
+# Name: 1-Prepare_PyRate_inputs-R0.R
 # Author: Lucas Buffan
 # E-mail: lucas.l.buffan@gmail.com
 # Description: Prepare PyRate inputs for cleaned Chinchilloidea occurrence data
+#             /!\ FOR INITIAL VERSION OF MS (i.e., deprecated now) 
 ################################################################################
 
 library(tidyverse)
@@ -16,7 +17,7 @@ chinchi <- read_xlsx("./Data/OccDB_cleaned/ChinchilloideaOccurrences_cleaned.xls
 chinchi$min_ma <- as.numeric(chinchi$min_ma)
 chinchi$max_ma <- as.numeric(chinchi$max_ma)
   # Extant species lacking fossil record
-extant_chinchi <- read.table("./Data/OccDB_cleaned/extant_taxa_with_no_fossils.txt",
+extant_chinchi <- read.table("./Data/OccDB_cleaned/R0-extant_taxa_with_no_fossils.txt",
                              header = T)
 
 ## Genus-level database --------------------------------------------------------
@@ -37,9 +38,9 @@ chinchi_gen <- rbind(chinchi_gen, extant_gen)
 
   # -- 1- Full -- 
 # Save occurrence dataframe
-write.table.lucas(chinchi_gen, "./Data/PyRate_inputs/Genus/1-Chinchilloidea_genus_lvl_occ.txt")
+write.table.lucas(chinchi_gen, "./Data/PyRate_inputs/Genus/R0/1-Chinchilloidea_genus_lvl_occ.txt")
 # Extract ages
-extract.ages("./Data/PyRate_inputs/Genus/1-Chinchilloidea_genus_lvl_occ.txt", replicates = 20)
+extract.ages("./Data/PyRate_inputs/Genus/R0/1-Chinchilloidea_genus_lvl_occ.txt", replicates = 20)
 
   # -- 2. Spatially scaled -- 
 loc_na <- which(is.na(chinchi$locality))
@@ -52,10 +53,10 @@ chinchi_gen_spat_scld <- chinchi %>%
   select(genus, gen_lvl_status, min_ma, max_ma) %>%
   rename(Species = "genus", Status = "gen_lvl_status", min_age = "min_ma", max_age = "max_ma")
 # Save occurrence dataframe
-write.table.lucas(chinchi_gen_spat_scld, "./Data/PyRate_inputs/Genus/3-Spatially_scaled_Chinchilloidea_gen.txt")
+write.table.lucas(chinchi_gen_spat_scld, "./Data/PyRate_inputs/Genus/R0/3-Spatially_scaled_Chinchilloidea_gen.txt")
 
 # Extract ages
-extract.ages("./Data/PyRate_inputs/Genus/3-Spatially_scaled_Chinchilloidea_gen.txt", replicates = 20)
+extract.ages("./Data/PyRate_inputs/Genus/R0/3-Spatially_scaled_Chinchilloidea_gen.txt", replicates = 20)
 
 
 ## Species-level database --------------------------------------------------------
@@ -72,8 +73,8 @@ chinchi_sp <- chinchi_sp[true_sp, ]
 # Save data without extant lineages & extract ages
 write.table.lucas(chinchi_sp %>% 
                     filter(!(Species %in% c("Chinchilla_chinchilla", "Lagidium_viscacia"))), 
-                  "./Data/PyRate_inputs/Species/2-Chinchilloidea_sp_lvl_occ_FossilOnly.txt")
-extract.ages("./Data/PyRate_inputs/Species/2-Chinchilloidea_sp_lvl_occ_FossilOnly.txt", replicates = 20)
+                  "./Data/PyRate_inputs/Species/R0/2-Chinchilloidea_sp_lvl_occ_FossilOnly.txt")
+extract.ages("./Data/PyRate_inputs/Species/R0/2-Chinchilloidea_sp_lvl_occ_FossilOnly.txt", replicates = 20)
 
 # Add an occurrence of min_age = max_age = 0 for each extant species
 chinchi_sp_extendedRaw <- chinchi_sp %>% 
@@ -85,16 +86,16 @@ chinchi_sp_extendedRaw <- chinchi_sp %>%
 
 # Save raw combination & extract ages
 write.table.lucas(chinchi_sp_extendedRaw, 
-                  "./Data/PyRate_inputs/Species/4-Chinchilloidea_sp_lvl_occ_RawComb.txt")
-extract.ages("./Data/PyRate_inputs/Species/4-Chinchilloidea_sp_lvl_occ_RawComb.txt", replicates = 20)
+                  "./Data/PyRate_inputs/Species/R0/4-Chinchilloidea_sp_lvl_occ_RawComb.txt")
+extract.ages("./Data/PyRate_inputs/Species/R0/4-Chinchilloidea_sp_lvl_occ_RawComb.txt", replicates = 20)
 
 
 # Add simulated occurrences of extant taxa (see `1c-extant_Ts_sampling.R`)
 chinchi_sp_comb <- rbind(chinchi_sp, extant_chinchi)
 
 # Save occurrence dataframe & extract ages
-write.table.lucas(chinchi_sp_comb, "./Data/PyRate_inputs/Species/1-Chinchilloidea_sp_lvl_occ.txt")
-extract.ages("./Data/PyRate_inputs/Species/1-Chinchilloidea_sp_lvl_occ.txt", replicates = 20)
+write.table.lucas(chinchi_sp_comb, "./Data/PyRate_inputs/Species/R0/1-Chinchilloidea_sp_lvl_occ.txt")
+extract.ages("./Data/PyRate_inputs/Species/R0/1-Chinchilloidea_sp_lvl_occ.txt", replicates = 20)
 
 
 ## Display descriptive stats on occ db -----------------------------------------
@@ -111,6 +112,6 @@ chinchi_sp_NoCar <- chinchi_sp %>%
   filter(Species %in% c("Amblyrhiza_inundata", "Elasmodontomys_obliquus",
                         "Quemisia_gravis", "Clidomys_osborni", "Borikenomys_praecursor") == F)
 # Save occurrence dataframe
-write.table.lucas(chinchi_sp_NoCar, "./Data/PyRate_inputs/Species/3-Chinchilloidea_sp_lvl_NoCar.txt")
+write.table.lucas(chinchi_sp_NoCar, "./Data/PyRate_inputs/Species/R0/3-Chinchilloidea_sp_lvl_NoCar.txt")
 # Extract ages
-extract.ages("./Data/PyRate_inputs/Species/3-Chinchilloidea_sp_lvl_NoCar.txt", replicates = 20)
+extract.ages("./Data/PyRate_inputs/Species/R0/3-Chinchilloidea_sp_lvl_NoCar.txt", replicates = 20)

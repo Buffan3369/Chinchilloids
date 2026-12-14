@@ -1,5 +1,5 @@
 ################################################################################
-# Name: 2b-Combine_extant_fossils.R
+# Name: 1b-Combine_extant_fossils.R
 # Author: Lucas Buffan
 # E-mail: lucas.l.buffan@gmail.com
 # Description: Combine simulated occurrences for extant taxa generated in 

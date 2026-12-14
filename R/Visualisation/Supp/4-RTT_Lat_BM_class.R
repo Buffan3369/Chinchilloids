@@ -14,13 +14,13 @@ gsc1$abbr[which(gsc1$name == "Oligocene")] <- "Oligocene"
 gsc1$abbr[which(gsc1$name == "Miocene")] <- "Miocene"
 
 ## Across Latitude -------------------------------------------------------------
-# rtt_trop <- extract_rtt(path = "./Results/RJMCMC/species/4-Tropical/combined_logs/RTT_plots.r", 
+# rtt_trop <- extract_rtt(path = "./Results/RJMCMC/species/R0/4-Tropical/combined_logs/RTT_plots.r", 
 #                        ana = "RJMCMC")
 rtt_trop <- extract_rtt(path = "./Results/RJMCMC/species/4-Tropical-NewComb/combined_logs/RTT_plots.r", 
                         ana = "RJMCMC")
 rtt_trop$lat <- "Tropical"
 
-# rtt_etrop <- extract_rtt(path = "./Results/RJMCMC/species/5-Extratropical/combined_logs/RTT_plots.r", 
+# rtt_etrop <- extract_rtt(path = "./Results/RJMCMC/species/R0/5-Extratropical/combined_logs/RTT_plots.r", 
 #                         ana = "RJMCMC")
 rtt_etrop <- extract_rtt(path = "./Results/RJMCMC/species/5-Extratropical-NewComb/combined_logs/RTT_plots.r", 
                          ana = "RJMCMC")
@@ -48,7 +48,7 @@ RTT_plot_lat <- ggarrange(plotlist = list(sp_plot_lat, ex_plot_lat), ncol = 2)
 ggsave("./Figures/Supp/RTT_trop_etrop-NewComb.pdf", plot = RTT_plot_lat, height = 120, width = 300, units = "mm")
 
 ## Across Body Mass categories -------------------------------------------------
-# RTT_BM <- extract_rtt(path = "./Results/RJMCMC/species/6-BM_categories/XS/combined_logs/RTT_plots.r", 
+# RTT_BM <- extract_rtt(path = "./Results/RJMCMC/species/R0/6-BM_categories/XS/combined_logs/RTT_plots.r", 
 #                       ana = "RJMCMC")
 RTT_BM <- extract_rtt(path = "./Results/RJMCMC/species/6-BM_Categories-NewComb/XS/combined_logs/RTT_plots.r", 
                       ana = "RJMCMC")
@@ -56,7 +56,7 @@ RTT_BM$cat <- "XS (<0.5kg)"
 
 for(cat in c("S (<1kg)", "M (<10kg)", "L (<100kg)", "XL (<200kg)", "XXL (>200kg)")){
   c <- strsplit(cat, split = " ")[[1]]
-  # rtt <- extract_rtt(path = paste0("./Results/RJMCMC/species/6-BM_categories/", c[1], "/combined_logs/RTT_plots.r"), 
+  # rtt <- extract_rtt(path = paste0("./Results/RJMCMC/species/R0/6-BM_categories/", c[1], "/combined_logs/RTT_plots.r"), 
   #                    ana = "RJMCMC")
   rtt <- extract_rtt(path = paste0("./Results/RJMCMC/species/6-BM_Categories-NewComb/", c[1], "/combined_logs/RTT_plots.r"), 
                      ana = "RJMCMC")
@@ -87,7 +87,7 @@ ex_plot <- RTT_BM %>% ggplot(aes(x = time, y = ex_rate, fill = `Body Mass catego
   scale_x_reverse(breaks = seq(0, 35, 5)) +
   scale_colour_manual(values = c("#a6cee3", "#1f78b4", "#ff7f00", "#33a02c", "#fb9a99", "#e31a1c")) +
   scale_fill_manual(values = c("#a6cee3", "#1f78b4", "#ff7f00", "#33a02c", "#fb9a99", "#e31a1c")) +
-  scale_y_continuous(breaks = seq(0, 3, 0.25)) +
+  scale_y_continuous(breaks = seq(0, 5, 0.5)) +
   ggtitle("Extinction Rate") +
   labs(x = "Time (Ma)", y = NULL) +
   theme_lucas(legend.position = "none") +
