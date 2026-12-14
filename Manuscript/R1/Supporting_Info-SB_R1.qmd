@@ -267,7 +267,7 @@ include_graphics("../../Figures/ADE/Weibull_shape_species.png")
 #| label: fig-RTTperBM
 #| fig-cap: Speciation (**A**) and extinction (**B**) rates through time per body mass class as inferred by the rjMCMC model.
 
-include_graphics("../../Figures/Supp/RTT_per_BM/RTT_plot_per_BM.pdf")
+include_graphics("../../Figures/Supp/RTT_per_BM/RTT_plot_per_BM-NewComb.pdf")
 ```
 
 ```{r, echo=FALSE}
@@ -282,7 +282,7 @@ include_graphics("../../Figures/Supp/ExtantSampling/Comparing_RTT-Upham_Carrillo
 #| label: fig-FreqRateShiftBM
 #| fig-cap: "Frequency of speciation and extinction rate shifts per body size class as estimated by the analysis of our species-level chinchilloid occurrence dataset with the rjMCMC model. Dashed horizontal lines indicate 2 * log(Bayes factor) of 2 and 6, respectively suggesting significant and strongly-supported rate shifts."
 
-include_graphics("../../Figures/Supp/RTT_per_BM/freq_rate_shift_per_BM.pdf")
+include_graphics("../../Figures/Supp/RTT_per_BM/freq_rate_shift_per_BM-NewComb.pdf")
 ```
 
 ```{r, echo=FALSE}
