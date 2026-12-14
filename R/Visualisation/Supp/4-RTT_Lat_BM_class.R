@@ -14,12 +14,16 @@ gsc1$abbr[which(gsc1$name == "Oligocene")] <- "Oligocene"
 gsc1$abbr[which(gsc1$name == "Miocene")] <- "Miocene"
 
 ## Across Latitude -------------------------------------------------------------
-rtt_trop <- extract_rtt(path = "./Results/RJMCMC/species/4-Tropical/combined_logs/RTT_plots.r", 
-                       ana = "RJMCMC")
+# rtt_trop <- extract_rtt(path = "./Results/RJMCMC/species/4-Tropical/combined_logs/RTT_plots.r", 
+#                        ana = "RJMCMC")
+rtt_trop <- extract_rtt(path = "./Results/RJMCMC/species/4-Tropical-NewComb/combined_logs/RTT_plots.r", 
+                        ana = "RJMCMC")
 rtt_trop$lat <- "Tropical"
 
-rtt_etrop <- extract_rtt(path = "./Results/RJMCMC/species/5-Extratropical/combined_logs/RTT_plots.r", 
-                        ana = "RJMCMC")
+# rtt_etrop <- extract_rtt(path = "./Results/RJMCMC/species/5-Extratropical/combined_logs/RTT_plots.r", 
+#                         ana = "RJMCMC")
+rtt_etrop <- extract_rtt(path = "./Results/RJMCMC/species/5-Extratropical-NewComb/combined_logs/RTT_plots.r", 
+                         ana = "RJMCMC")
 rtt_etrop$lat <- "Extratropical"
 
 RTT_lat <- rbind.data.frame(rtt_etrop, rtt_trop)
@@ -39,16 +43,22 @@ ex_plot_lat <- RTT_lat %>%
   scale_x_reverse() +
   coord_geo(pos = list("bottom", "bottom"), dat = list(gsc4, gsc1))
 
-ggarrange(plotlist = list(sp_plot_lat, ex_plot_lat), ncol = 2)
+RTT_plot_lat <- ggarrange(plotlist = list(sp_plot_lat, ex_plot_lat), ncol = 2)
+# ggsave("./Figures/Supp/RTT_trop_etrop.pdf", plot = RTT_plot_lat, height = 120, width = 300, units = "mm")
+ggsave("./Figures/Supp/RTT_trop_etrop-NewComb.pdf", plot = RTT_plot_lat, height = 120, width = 300, units = "mm")
 
 ## Across Body Mass categories -------------------------------------------------
-RTT_BM <- extract_rtt(path = "./Results/RJMCMC/species/6-BM_categories/XS/combined_logs/RTT_plots.r", 
+# RTT_BM <- extract_rtt(path = "./Results/RJMCMC/species/6-BM_categories/XS/combined_logs/RTT_plots.r", 
+#                       ana = "RJMCMC")
+RTT_BM <- extract_rtt(path = "./Results/RJMCMC/species/6-BM_Categories-NewComb/XS/combined_logs/RTT_plots.r", 
                       ana = "RJMCMC")
 RTT_BM$cat <- "XS (<0.5kg)"
 
 for(cat in c("S (<1kg)", "M (<10kg)", "L (<100kg)", "XL (<200kg)", "XXL (>200kg)")){
   c <- strsplit(cat, split = " ")[[1]]
-  rtt <- extract_rtt(path = paste0("./Results/RJMCMC/species/6-BM_categories/", c[1], "/combined_logs/RTT_plots.r"), 
+  # rtt <- extract_rtt(path = paste0("./Results/RJMCMC/species/6-BM_categories/", c[1], "/combined_logs/RTT_plots.r"), 
+  #                    ana = "RJMCMC")
+  rtt <- extract_rtt(path = paste0("./Results/RJMCMC/species/6-BM_Categories-NewComb/", c[1], "/combined_logs/RTT_plots.r"), 
                      ana = "RJMCMC")
   rtt$cat <- cat
   RTT_BM <- rbind.data.frame(RTT_BM, rtt)
@@ -85,5 +95,6 @@ ex_plot <- RTT_BM %>% ggplot(aes(x = time, y = ex_rate, fill = `Body Mass catego
 
 
 RTT_plot_BM <- ggarrange(plotlist = list(sp_plot, ex_plot, NULL), ncol = 3, widths = c(12.5/20, 8.5/20, 1/20), labels = c("A", "B"))
-ggsave("./Figures/Supp/RTT_per_BM/RTT_plot_per_BM.pdf", height = 120, width = 300, units = "mm")
-  
+# ggsave("./Figures/Supp/RTT_per_BM/RTT_plot_per_BM.pdf", plot = RTT_plot_BM, height = 120, width = 300, units = "mm")
+ggsave("./Figures/Supp/RTT_per_BM/RTT_plot_per_BM-NewComb.pdf", plot = RTT_plot_BM, height = 120, width = 300, units = "mm")
+

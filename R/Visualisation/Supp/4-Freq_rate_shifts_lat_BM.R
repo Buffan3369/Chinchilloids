@@ -27,7 +27,8 @@ a <- factor(a, levels = c("XS (<0.5kg)", "S (<1kg)", "M (<10kg)",
                           "L (<100kg)", "XL (<200kg)", "XXL (>200kg)"))
 for(cat in levels(a)){
   c <- strsplit(cat, split = " ")[[1]]
-  frs_tbl <- extract_histo_tbl(path = paste0("./Results/RJMCMC/species/6-BM_categories/", c[1], "/combined_logs/RTT_plots.r"))
+  # frs_tbl <- extract_histo_tbl(path = paste0("./Results/RJMCMC/species/6-BM_categories/", c[1], "/combined_logs/RTT_plots.r"))
+  frs_tbl <- extract_histo_tbl(path = paste0("./Results/RJMCMC/species/6-BM_Categories-NewComb/", c[1], "/combined_logs/RTT_plots.r"))
   
   frs_plot <- freq_rate_shift(data = frs_tbl[[1]],
                               bf2 = frs_tbl[[2]],
@@ -61,6 +62,8 @@ for(cat in levels(a)){
   }
 
 full_plt <- ggarrange(plotlist = plotlist, ncol = 2, nrow = 6)
-ggsave("./Figures/Supp/RTT_per_BM/freq_rate_shift_per_BM.pdf", plot = full_plt,
+# ggsave("./Figures/Supp/RTT_per_BM/freq_rate_shift_per_BM.pdf", plot = full_plt,
+#        height = 300, width = 120, units = "mm")
+ggsave("./Figures/Supp/RTT_per_BM/freq_rate_shift_per_BM-NewComb.pdf", plot = full_plt,
        height = 300, width = 120, units = "mm")
 
