@@ -75,6 +75,11 @@ write.table.lucas(chinchi_sp %>%
                     filter(!(Species %in% c("Chinchilla_chinchilla", "Lagidium_viscacia"))), 
                   "./Data/PyRate_inputs/Species/R0/2-Chinchilloidea_sp_lvl_occ_FossilOnly.txt")
 extract.ages("./Data/PyRate_inputs/Species/R0/2-Chinchilloidea_sp_lvl_occ_FossilOnly.txt", replicates = 20)
+# Same at another location
+write.table.lucas(chinchi_sp %>% 
+                    filter(!(Species %in% c("Chinchilla_chinchilla", "Lagidium_viscacia"))), 
+                  "./Data/PyRate_inputs/Species/Chinchilloidea_sp_lvl_occ_FossilOnly.txt")
+extract.ages("./Data/PyRate_inputs/Species/Chinchilloidea_sp_lvl_occ_FossilOnly.txt", replicates = 20)
 
 # Add an occurrence of min_age = max_age = 0 for each extant species
 chinchi_sp_extendedRaw <- chinchi_sp %>% 
